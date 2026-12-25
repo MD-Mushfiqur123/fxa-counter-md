@@ -1,0 +1,63 @@
+{
+ "candidate_id": "P5-093",
+ "n_frames": 501,
+ "backbone_rmsd_A_mean": 1.3731102473655454,
+ "backbone_rmsd_A_sd": 0.17154609203234833,
+ "ligand_rmsd_A_mean": 1.8428069316245836,
+ "ligand_rmsd_A_sd": 0.5711101984219343,
+ "ligand_rmsd_A_max": 3.273501797661667,
+ "backbone_rmsd_A_last100_mean": 1.3818917100322645,
+ "ligand_rmsd_A_last100_mean": 2.1271986390186814,
+ "mean_ca_rmsf_A": 0.6441640022973893,
+ "triad_identification": {
+  "B": {
+   "n_residues": 168,
+   "his": {
+    "resname": "HIS",
+    "resseq": 44,
+    "chain": "B",
+    "seq_index": 43
+   },
+   "asp": {
+    "resname": "ASP",
+    "resseq": 72,
+    "chain": "B",
+    "seq_index": 71
+   },
+   "ser": {
+    "resname": "SER",
+    "resseq": 132,
+    "chain": "B",
+    "seq_index": 131
+   },
+   "asp129_like": {
+    "resname": "ASP",
+    "resseq": 126,
+    "chain": "B",
+    "seq_index": 125
+   },
+   "context_his": "QKEGVFHTMWHVT",
+   "context_asp": "WASVKKDLISYGG",
+   "context_ser": "ALDFKPGTSGSPIINRE",
+   "sequence": "GGSGVLWDVPSPAELEEGVYRIKQQGIFGKTQVGVGVQKEGVFHTMWHVTRGAVLTHNGKRLEPNWASVKKDLISYGGGWRLSAQWQKGEEVQVIAVEPGKNPKNFQTMPGTFQTTTGEIGAIALDFKPGTSGSPIINREGKVVGLYGNGVVTKNGGYVSGIAQTNAE"
+  }
+ },
+ "triad_ca_rmsf_A": {
+  "his": {
+   "traj_pdb": "B:HIS44",
+   "rmsf_A": 0.29153029621514576
+  },
+  "asp": {
+   "traj_pdb": "B:ASP72",
+   "rmsf_A": 0.41481479026348317
+  },
+  "ser": {
+   "traj_pdb": "B:SER132",
+   "rmsf_A": 0.4237150047920267
+  },
+  "asp129_like": {
+   "traj_pdb": "B:ASP126",
+   "rmsf_A": 0.6790202520910625
+  }
+ }
+}

@@ -1,0 +1,31 @@
+আমার সমস্যা ও তোমার কাছে কী সাহায্য চাই — পুরোটা মন দিয়ে পড়ো:
+
+আমি একটি ওষুধ-আবিষ্কার প্রজেক্টে কাজ করছি। DENV ভাইরাসের প্রোটিন (3U1I)-এর বিরুদ্ধে তিনটি lead compound বাছাই করা হয়েছে: P5-002_anion, P5-093, P5-002। DENV-তে এদের explicit-solvent MD হয়ে গেছে এবং P5-093 সেরা স্থিতিশীলতা দেখিয়েছে (ligand RMSD 1.84 ± 0.57 Å, catalytic Ser132-এ 93.8% H-bond occupancy)।
+
+এখন যে কাজটা বাকি: একই protocol-এ Human Factor Xa (PDB 1XKA)-তে counter-MD চালানো (প্রতি compound-এ 1 ns করে)। উদ্দেশ্য selectivity যাচাই করা — compound গুলো DENV-তে শক্তভাবে আটকে থাকলেও Factor Xa-তে সরে যায় বা বেরিয়ে যায় কিনা, সেটা আসল electrostatics দিয়ে দেখা।
+
+প্রোটোকল: TIP3P পানি, 1.0 nm padding, 0.15 M NaCl, PME (1.0 nm cutoff), 300 K / 1 bar, 2 fs timestep, 500,000 steps (1 ns), প্রতি 1000 steps-এ একটি frame।
+
+আমার কাছে যা তৈরি আছে:
+- তিনটি single-cell notebook: fxa_part1_p5_002_anion.ipynb, fxa_part2_p5_093.ipynb, fxa_part3_p5_002.ipynb (প্রতিটা 5 বার করে smoke test pass, 0 error)
+- md_inputs_fxa.zip — প্রতি compound-এর complex PDB (1XKA receptor + pose) ও ligand SDF
+- Notebook শেষে ফলাফলের zip Hugging Face dataset repo MD-Mushfiqur123/ew-তে auto-push করে এবং VERIFIED বার্তা দেয়
+
+আমার সমস্যা:
+1. Kaggle GPU quota শেষ হয়ে গেছে, আর session বারবার disconnect হয়ে যায় — লম্বা MD run শেষ করা যাচ্ছে না।
+2. Arena sandbox-এ CPU মাত্র 2 core, GPU নেই; আমি idle থাকলে env suspend হয়ে যায়, কাজ থেমে থাকে।
+3. Colab free-এ browser বন্ধ করলে execution থেমে যায়, session সর্বোচ্চ 12 ঘণ্টা; CPU-তে এই বড় system (125k atoms) চালানো অসম্ভব রকম ধীর।
+
+তুমি কী করবে:
+1. Colab GPU T4-তে (বা তোমার PC-তে GPU থাকলে সেখানে) part1 → part2 → part3 একে একে চালাও। Browser tab খোলা রাখো, বন্ধ করো না।
+2. প্রতিটা notebook-এ md_inputs_fxa.zip upload করে unzip করো (folder-এর নাম md_inputs_fxa হতে হবে), তারপর cell Run করো। শুরুতে HF token চাইবে — আমি runtime-এ দেবো। Token notebook-এ save করো না, chat-এ শেয়ার করো না।
+3. প্রতিটা run শেষে "VERIFIED" লেখা এসেছে কিনা নিশ্চিত হও। VERIFIED না এলে output zip download করে রাখো, কিছুই delete করো না।
+4. তিনটা zip HF-এ পৌঁছালে trajectories থেকে হিসাব করো: ligand RMSD (mean ± sd, max), backbone RMSD (mean ± sd), H-bond occupancy (%), এবং Factor Xa S4 pocket contact retention (Tyr99, Phe174, Trp215)।
+5. DENV ফলাফলের সাথে সরাসরি তুলনা করে (ΔRMSD = FXa − DENV) পরিষ্কার verdict দাও:
+   - GO: DENV-তে locked (ligand RMSD < 2.5 Å এবং triad H-bond ≥ 50%) আর FXa-তে drifting (ligand RMSD > 3.5 Å, অথবা > 3.0 Å সাথে S4 contact প্রায় নেই)
+   - NO-GO (selectivity): DENV-তে locked কিন্তু FXa-তেও আটকে আছে (ligand RMSD ≤ 2.5 Å)
+   - বাকি সব ক্ষেত্রে WATCH
+
+সতর্কতা: একসাথে একাধিক ভারী job চালাবে না (RAM কম, OOM হয়ে সব হারাবে)। Session disconnect হলে আগে verify করো কোন candidate গুলো HF-এ safe আছে, তারপর বাকি থেকে শুরু করো। কোনো সংখ্যা অনুমান করবে না — শুধু আসল trajectory/output file থেকে হিসাব করবে; data না থাকলে স্পষ্ট করে বলবে "data নেই"।
+
+ধন্যবাদ — ধাপে ধাপে এগোও, প্রতিটা ধাপ শেষ করে আমাকে জানাও।

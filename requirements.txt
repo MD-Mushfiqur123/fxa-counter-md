@@ -1,0 +1,6 @@
+openmm
+mdtraj
+rdkit
+numpy
+pandas
+huggingface_hub

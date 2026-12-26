@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.env
+*.dcd
+*.xtc
+*.trr
+md_work*/
+md_fxa_out*/
